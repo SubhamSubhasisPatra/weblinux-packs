@@ -23,7 +23,7 @@ import games_host
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath("out")
 TRACKERS = re.compile(r"<script[^>]*src=[\"'][^\"']*(googlesyndication|googletagmanager|google-analytics|"
-                      r"doubleclick|adsbygoogle|hotjar|clarity\.ms)[^\"']*[\"'][^>]*>\s*</script>", re.I)
+                      r"doubleclick|adsbygoogle|hotjar|clarity\.ms|_vercel/insights)[^\"']*[\"'][^>]*>\s*</script>", re.I)
 
 
 def load(name):
@@ -39,7 +39,8 @@ def entries():
     games = {g["repo"]: g for g in load("games.json")}
     for g in load("games-batch.json"):
         games.setdefault(g["repo"], dict(g, id=slug(g["repo"]), auto=True))
-    return games
+    skip = load("games-skip.json")  # looked at, and not a game
+    return {repo: g for repo, g in games.items() if repo not in skip}
 
 
 def sh(cmd, cwd, check=True, timeout=600):
@@ -77,7 +78,11 @@ def auto_build(game, dest):
         root = os.path.join(src, "docs")
         how = "docs folder"
     if not os.path.isfile(os.path.join(root, "index.html")):
-        raise RuntimeError("no index.html after building")
+        pages = [n for n in os.listdir(src) if n.endswith(".html")]
+        if len(pages) != 1:
+            raise RuntimeError("no index.html after building")
+        root, how = src, "single page"
+        shutil.copy(os.path.join(src, pages[0]), os.path.join(src, "index.html"))
     shutil.copytree(root, dest, ignore=shutil.ignore_patterns(".git", "node_modules"))
     for name in games_host.NOTICES:
         if os.path.isfile(os.path.join(src, name)):
@@ -85,21 +90,27 @@ def auto_build(game, dest):
     return sha, how
 
 
-def tidy(dest):
-    """A game lives in a subfolder, so root-relative links must become relative; trackers and ads go."""
+def tidy(dest, repo, game_id):
+    """A game is served from /<id>/: fix links built for /<repo name>/ or for the site root; drop trackers and ads."""
+    pages_path = re.compile(r"([\"'(=])/" + re.escape(repo.split("/")[1]) + "/")
     for folder, _, files in os.walk(dest):
         for name in files:
+            if not name.endswith((".html", ".js", ".css", ".webmanifest")):
+                continue
+            path = os.path.join(folder, name)
+            with open(path, encoding="utf-8", errors="surrogateescape") as f:
+                before = text = f.read()
             if name.endswith(".html"):
-                path = os.path.join(folder, name)
-                with open(path, encoding="utf-8", errors="surrogateescape") as f:
-                    html = f.read()
-                html = TRACKERS.sub("", html)
-                html = re.sub(r"(href|src)=([\"'])/(?!/)", r"\1=\2", html)
+                text = TRACKERS.sub("", pages_path.sub(r"\1./", text))
+                text = re.sub(r"(href|src)=([\"'])/(?!/)", r"\1=\2", text)
+            else:
+                text = pages_path.sub(rf"\1/{game_id}/", text)
+            if text != before:
                 with open(path, "w", encoding="utf-8", errors="surrogateescape") as f:
-                    f.write(html)
+                    f.write(text)
 
 
-def play(dest):
+def play(dest, game_id, ok_missing=()):
     """Open the game with the headers Byson needs, watch for errors, and take a picture."""
     from PIL import Image
     from playwright.sync_api import sync_playwright
@@ -108,16 +119,20 @@ def play(dest):
         def log_message(self, *args):
             pass
 
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=dest))
+    www = os.path.abspath("www")  # the same layout as the games host: one folder per game
+    os.makedirs(www, exist_ok=True)
+    os.symlink(dest, os.path.join(www, game_id))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=www))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{server.server_port}/"
+    origin = f"http://127.0.0.1:{server.server_port}/"
+    base = origin + game_id + "/"
     errors, missing, outside = [], [], set()
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         page.on("pageerror", lambda e: errors.append(str(e)[:200]))
-        page.on("response", lambda r: r.status >= 400 and r.url.startswith(base) and missing.append(r.url[len(base):]))
-        page.on("request", lambda r: r.url.startswith("http") and not r.url.startswith(base)
+        page.on("response", lambda r: r.status >= 400 and r.url.startswith(origin) and missing.append(r.url[len(origin):]))
+        page.on("request", lambda r: r.url.startswith("http") and not r.url.startswith(origin)
                 and outside.add(r.url.split("/")[2]))
         page.goto(base, wait_until="load", timeout=60_000)
         page.wait_for_timeout(12_000)
@@ -126,7 +141,7 @@ def play(dest):
     server.shutdown()
     image = Image.open(os.path.join(OUT, "shot.png")).convert("RGB").resize((160, 100))
     colours = len({(r >> 4, g >> 4, b >> 4) for r, g, b in image.getdata()})
-    missing = [m for m in missing if not m.startswith("favicon")]
+    missing = [m for m in missing if "favicon" not in m and not any(part in m for part in ok_missing)]
     status = "blank" if colours < 4 else "errors" if errors or missing else "plays"
     return {"status": status, "colours": colours, "errors": errors[:5], "missing": missing[:8],
             "outside_hosts": sorted(outside)[:12]}
@@ -146,9 +161,9 @@ def build(repo):
             games_host.build(game, root)
             shutil.copytree(os.path.join(root, "www", game["id"]), dest)
             result["ref"] = game["ref"]
-        tidy(dest)
+        tidy(dest, repo, game["id"])
         result["mb"] = round(sum(os.path.getsize(os.path.join(d, n)) for d, _, f in os.walk(dest) for n in f) / 1e6, 1)
-        result.update(play(dest))
+        result.update(play(dest, game["id"], game.get("ok_missing", ())))
     except Exception as e:  # the result file is the report; a failed game is a normal outcome
         result["error"] = str(e)[:300]
     with open(os.path.join(OUT, "result.json"), "w", encoding="utf-8") as f:
