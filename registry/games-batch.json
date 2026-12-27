@@ -1,0 +1,378 @@
+[
+{
+"repo": "gabrielecirulli/2048",
+"name": "2048",
+"license": "mit",
+"branch": "master",
+"stars": 13552,
+"tagline": "The source code for 2048 "
+},
+{
+"repo": "partykit/partykit",
+"name": "partykit",
+"license": "mit",
+"branch": "main",
+"stars": 5761,
+"tagline": "PartyKit simplifies developing multiplayer applications"
+},
+{
+"repo": "victorqribeiro/isocity",
+"name": "isocity",
+"license": "mit",
+"branch": "master",
+"stars": 3266,
+"tagline": "A isometric city builder in JavaScript"
+},
+{
+"repo": "ill-inc/biomes-game",
+"name": "biomes-game",
+"license": "mit",
+"branch": "main",
+"stars": 2692,
+"tagline": "Biomes is an open source sandbox MMORPG built for the web using web technologies such as Next.js, Typescript, React and WebAssembly."
+},
+{
+"repo": "LHRUN/paint-board",
+"name": "paint-board",
+"license": "mit",
+"branch": "main",
+"stars": 2657,
+"tagline": "🎨  A powerful multi-end drawing board that brings together a lot of creative brushes to experience a whole new range of drawing effects!"
+},
+{
+"repo": "channingbreeze/games",
+"name": "games",
+"license": "mit",
+"branch": "master",
+"stars": 2344,
+"tagline": "一个基于Phaser的小游戏集合"
+},
+{
+"repo": "lichess-org/lichobile",
+"name": "lichobile",
+"license": "gpl-3.0",
+"branch": "master",
+"stars": 2181,
+"tagline": "lichess.org former mobile application / new one -> github.com/lichess-org/mobile"
+},
+{
+"repo": "iamkun/tower_game",
+"name": "tower_game",
+"license": "mit",
+"branch": "master",
+"stars": 1624,
+"tagline": "💒 HTML5 Canvas Tower Building Game 🏢🏬🏦🏯🏰"
+},
+{
+"repo": "rohitg00/k8sgames",
+"name": "k8sgames",
+"license": "apache-2.0",
+"branch": "main",
+"stars": 1536,
+"tagline": "Learn Kubernetes by playing. Deploy pods, fix CrashLoopBackOff, type real kubectl commands: 3D browser game, no install needed."
+},
+{
+"repo": "DeadInternetStudios/unslop-godot",
+"name": "unslop-godot",
+"license": "mit",
+"branch": "main",
+"stars": 1346,
+"tagline": "Find broken GDScript and scene connections in Godot 4. Test fixes in a copy of your game with Codex, Claude Code or Cursor"
+},
+{
+"repo": "privateersclub/wiki",
+"name": "wiki",
+"license": "unlicense",
+"branch": "master",
+"stars": 1063,
+"tagline": "🌊 The most comprehensive game piracy wiki on the internet."
+},
+{
+"repo": "lume/glas",
+"name": "glas",
+"license": "mit",
+"branch": "main",
+"stars": 949,
+"tagline": "WebGL in WebAssembly with AssemblyScript"
+},
+{
+"repo": "damian-pastorini/reldens",
+"name": "reldens",
+"license": "mit",
+"branch": "master",
+"stars": 595,
+"tagline": "Reldens - You can make it - Open Source MMORPG Platform"
+},
+{
+"repo": "PhaserEditor2D/PhaserEditor2D-v3",
+"name": "PhaserEditor2D-v3",
+"license": "mit",
+"branch": "master",
+"stars": 506,
+"tagline": "A web-based IDE for HTML5 game development. Powered by Phaser."
+},
+{
+"repo": "mantou132/nesbox",
+"name": "nesbox",
+"license": "mit",
+"branch": "dev",
+"stars": 465,
+"tagline": "Online multiplayer games platform"
+},
+{
+"repo": "StreakingMan/solvable-sheep-game",
+"name": "solvable-sheep-game",
+"license": "gpl-3.0",
+"branch": "master",
+"stars": 406,
+"tagline": "【已归档】能够解出来的“羊了个羊”小游戏demo（react实现，支持自定义主题）"
+},
+{
+"repo": "stared/quantum-game",
+"name": "quantum-game",
+"license": "mit",
+"branch": "master",
+"stars": 362,
+"tagline": "Quantum Game (old version) - a puzzle game with real quantum mechanics in a browser"
+},
+{
+"repo": "choganhq/chogan",
+"name": "chogan",
+"license": "mit",
+"branch": "main",
+"stars": 361,
+"tagline": "Short, finishable games in one free, offline, open-source app: board, card, puzzle and arcade. No ads, no trackers."
+},
+{
+"repo": "gd4Ark/star-battle",
+"name": "star-battle",
+"license": "mit",
+"branch": "master",
+"stars": 350,
+"tagline": "🎮 A spaceship shooting game developed using JavaScript ES6, Canvas"
+},
+{
+"repo": "blaze33/droneWorld",
+"name": "droneWorld",
+"license": "mit",
+"branch": "master",
+"stars": 338,
+"tagline": "droneWorld: a 3D world map and a three.js playground"
+},
+{
+"repo": "oskarrough/slaytheweb",
+"name": "slaytheweb",
+"license": "agpl-3.0",
+"branch": "main",
+"stars": 325,
+"tagline": "Slay the Web is a singleplayer, deck builder, roguelike card crawl game for the web based on Slay the Spire"
+},
+{
+"repo": "shipth-is/cli",
+"name": "cli",
+"license": "mit",
+"branch": "main",
+"stars": 298,
+"tagline": "CLI to build and publish Godot games to the App Store and Google Play - no Xcode or Android Studio required."
+},
+{
+"repo": "tannerkrewson/drawphone",
+"name": "drawphone",
+"license": "mit",
+"branch": "main",
+"stars": 294,
+"tagline": "Draw what you see, and guess what your friends drew"
+},
+{
+"repo": "fjaeckel/seriesoftubes",
+"name": "seriesoftubes",
+"license": "mit",
+"branch": "main",
+"stars": 293,
+"tagline": "A free cartoon browser game about how the internet really works: lay fiber and subsea cables, peer at IXPs, bill on the 95th percentile and "
+},
+{
+"repo": "Sisyphe42/ReignsAgent",
+"name": "ReignsAgent",
+"license": "mit",
+"branch": "master",
+"stars": 291,
+"tagline": "Creator, simulation reviewer, and portable player toolchain for binary-choice card narratives."
+},
+{
+"repo": "kenrick95/c4",
+"name": "c4",
+"license": "mit",
+"branch": "master",
+"stars": 281,
+"tagline": "🔴🔵 Connect Four game in JS + Canvas"
+},
+{
+"repo": "ACGN-stock/acgn-stock",
+"name": "acgn-stock",
+"license": "mit",
+"branch": "master",
+"stars": 266,
+"tagline": "PTT ACGN股票交易市場"
+},
+{
+"repo": "oatear/cider",
+"name": "cider",
+"license": "agpl-3.0",
+"branch": "main",
+"stars": 254,
+"tagline": "Card IDE (CIDEr) - Design game cards using HTML/Handlebars, CSS, and tabular data"
+},
+{
+"repo": "Maseshi/Shioru",
+"name": "Shioru",
+"license": "mit",
+"branch": "main",
+"stars": 253,
+"tagline": "🧸 (Discord) Your personal assistant that will make your discord never lonely again."
+},
+{
+"repo": "solaris-games/solaris",
+"name": "solaris",
+"license": "gpl-3.0",
+"branch": "master",
+"stars": 240,
+"tagline": "A HTML5 game of strategy, intrigue and galactic conquest."
+},
+{
+"repo": "danprince/norman-the-necromancer",
+"name": "norman-the-necromancer",
+"license": "unlicense",
+"branch": "main",
+"stars": 199,
+"tagline": "💀 Entry for JS13k 2022"
+},
+{
+"repo": "mike007jd/voxel-musou",
+"name": "voxel-musou",
+"license": "mit",
+"branch": "main",
+"stars": 186,
+"tagline": "Dynasty Warriors-style voxel action game in the browser: Zhao Yun vs 300 soldiers. Three.js, no build step."
+},
+{
+"repo": "ihtasham42/progress-knight",
+"name": "progress-knight",
+"license": "unlicense",
+"branch": "main",
+"stars": 184,
+"tagline": "An idle game built with JavaScript"
+},
+{
+"repo": "susam/invaders",
+"name": "invaders",
+"license": "mit",
+"branch": "main",
+"stars": 182,
+"tagline": "A 1980s-arcade-style game written using HTML5, Canvas, and Web Audio"
+},
+{
+"repo": "RoyalUr/RoyalUr.net",
+"name": "RoyalUr.net",
+"license": "mit",
+"branch": "main",
+"stars": 174,
+"tagline": "Play The Royal Game of Ur online! https://royalur.net"
+},
+{
+"repo": "justindujardin/angular-rpg",
+"name": "angular-rpg",
+"license": "mit",
+"branch": "main",
+"stars": 162,
+"tagline": "RPG game built with Typescript, Angular, Immutable.js, ngrx/store, and rxjs"
+},
+{
+"repo": "codergautam/swordbattle.io-v1",
+"name": "swordbattle.io-v1",
+"license": "gpl-3.0",
+"branch": "main",
+"stars": 161,
+"tagline": "A multiplayer sword fighting IO game."
+},
+{
+"repo": "jeremyckahn/farmhand",
+"name": "farmhand",
+"license": "gpl-2.0",
+"branch": "develop",
+"stars": 150,
+"tagline": "A resource management game that puts a farm in your hand"
+},
+{
+"repo": "joshzcold/Friendly-Feud",
+"name": "Friendly-Feud",
+"license": "mit",
+"branch": "master",
+"stars": 148,
+"tagline": "Host your own Feud game. Mobile friendly with built in buzzers."
+},
+{
+"repo": "Xeven777/valentine",
+"name": "valentine",
+"license": "mit",
+"branch": "main",
+"stars": 139,
+"tagline": "A cute website to ask someone to be their valentine☺️! Made with simple React, cute gifs, pics and love !✨💞 Send this to your crush 😉💌"
+},
+{
+"repo": "ramazancetinkaya/snake-game",
+"name": "snake-game",
+"license": "mit",
+"branch": "main",
+"stars": 131,
+"tagline": "A sleek, masterfully crafted revival of the legendary arcade experience, engineered for pure nostalgia and modern web performance."
+},
+{
+"repo": "Snokke/game-boy-challenge",
+"name": "game-boy-challenge",
+"license": "mit",
+"branch": "main",
+"stars": 121,
+"tagline": "Interactive Game Boy - Three.js Journey Challenge"
+},
+{
+"repo": "eric-thy/100bcards",
+"name": "100bcards",
+"license": "mit",
+"branch": "main",
+"stars": 117,
+"tagline": "1 in 100 Billion · 1000亿分之一 — 从地球历史上的所有人类中抽一张卡 · Release v1.0.0: https://github.com/eric-thy/100bcards/releases/tag/v1.0.0"
+},
+{
+"repo": "vincedelmas/MyLists",
+"name": "MyLists",
+"license": "gpl-3.0",
+"branch": "main",
+"stars": 116,
+"tagline": "MyLists: organize series, anime, movies, games, books and manga, all in one place."
+},
+{
+"repo": "jrmi/airboardgame",
+"name": "airboardgame",
+"license": "mit",
+"branch": "master",
+"stars": 108,
+"tagline": "AirBoardGame is a versatile Virtual Table Top (VTT) platform designed for playing and creating any board game online with friends."
+},
+{
+"repo": "webxos/webXOS",
+"name": "webXOS",
+"license": "mit",
+"branch": "main",
+"stars": 106,
+"tagline": "web based operating system"
+},
+{
+"repo": "Shirajuki/js-game-rendering-benchmark",
+"name": "js-game-rendering-benchmark",
+"license": "mit",
+"branch": "master",
+"stars": 102,
+"tagline": "Performance comparison of Javascript rendering/game engines: Three.js, Pixi.js, Phaser, Babylon.js, Two.js, Hilo, melonJS, Kaboom, Kaplay, K"
+}
+]
