@@ -1,0 +1,86 @@
+[
+  {
+    "id": "sakura-fantasy",
+    "name": "Sakura Fantasy",
+    "genre": "explore",
+    "tagline": "A boat journey down a Japanese river, through four seasons.",
+    "controls": "Mouse to look around · click to set out",
+    "repo": "billpwchan/sakura-fantasy",
+    "ref": "9815acf142c4a999872e7391cd54ce58f3d98f4a",
+    "license": "MIT",
+    "credits": "billpwchan; plants and textures CC0, statues CC BY 4.0 (see CREDITS.md)",
+    "build": "npm ci --ignore-scripts && npx vite build --base=./",
+    "out": "dist",
+    "ok_missing": [
+      "film/cut.json"
+    ]
+  },
+  {
+    "id": "threadbare",
+    "name": "Threadbare",
+    "genre": "adventure",
+    "tagline": "A hand-drawn adventure to rebuild an unravelling world.",
+    "controls": "WASD or arrows to move · Space to interact",
+    "repo": "endlessm/threadbare",
+    "ref": "v0.2.6",
+    "license": "MPL-2.0; art and music CC BY-SA 4.0",
+    "credits": "Endless Access and the Threadbare authors",
+    "zip": "https://github.com/endlessm/threadbare/releases/download/v0.2.6/threadbare-v0.2.6-web.zip"
+  },
+  {
+    "id": "billiards",
+    "name": "Billiards",
+    "genre": "sports",
+    "tagline": "3D pool, snooker and three-cushion with real ball physics.",
+    "controls": "Arrows to aim · Space to shoot",
+    "repo": "tailuge/billiards",
+    "ref": "2141ac0c958cbb6b578fdf3074809971cd905141",
+    "license": "GPL-3.0",
+    "credits": "tailuge",
+    "build": "npm install --ignore-scripts --no-audit --no-fund && npm run build",
+    "out": "dist"
+  },
+  {
+    "id": "synthblast",
+    "name": "SynthBlast",
+    "genre": "action",
+    "tagline": "Neon tank combat in a synthwave desert.",
+    "controls": "Arrows to drive · Space to fire",
+    "repo": "brianrisk/SYNTHBLAST-threejs-game",
+    "ref": "69259d57f9bb4f18e8b903cc83a1642cd3e1c69b",
+    "license": "Apache-2.0",
+    "credits": "Brian Risk and contributors",
+    "build": "rm -rf music && sed -i '/adsbygoogle/d' index.html && npm ci --ignore-scripts && npx vite build --base=./ && cp -rn assets js dist/",
+    "out": "dist",
+    "ok_missing": [
+      "music/"
+    ]
+  },
+  {
+    "id": "server-survival",
+    "name": "Server Survival",
+    "genre": "strategy",
+    "tagline": "Tower defence where the towers are your cloud servers.",
+    "controls": "Mouse to build and connect",
+    "repo": "pshenok/server-survival",
+    "ref": "26f4f62a28de49950150696f85f7381c2e3b07e9",
+    "license": "MIT",
+    "credits": "pshenok and contributors",
+    "vendor": {
+      "https://cdn.tailwindcss.com": "vendor/tailwind.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js": "vendor/three.min.js"
+    }
+  },
+  {
+    "id": "sandspiel",
+    "name": "Sandspiel",
+    "genre": "sandbox",
+    "tagline": "Pour sand, water, fire and seeds and watch them react.",
+    "controls": "Pick an element, then draw",
+    "repo": "MaxBittker/sandspiel",
+    "ref": "gh-pages",
+    "license": "MIT",
+    "credits": "Max Bittker",
+    "build": "sed -i -E -e 's#(href|src)=\"/#\\1=\"#g' -e 's#<script[^>]*src=\"https?://[^>]*></script>##g' index.html && sed -i -E 's#([a-z]\\.p=)\"/\"#\\1\"\"#g' main.*.js"
+  }
+]
